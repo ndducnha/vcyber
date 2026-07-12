@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCyber — Kiến tạo giải pháp bảo mật &amp; phần mềm đột phá</title>
+<meta name="description" content="VCyber xây dựng giải pháp bảo mật, phần mềm và ứng dụng AI &amp; Blockchain giúp doanh nghiệp bứt phá trong kỷ nguyên số.">
+<link rel="icon" href="logo-brand.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page" id="page-root">
+
+  <!-- ambient background -->
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#top" class="brand" aria-label="VCyber — Trang chủ">
+        <img src="logo-brand.svg" alt="VCyber">
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Điều hướng chính">
+        <a href="#top" class="nav-link is-active"><span data-i18n="nav_home">Trang chủ</span><span class="nav-dot"></span></a>
+        <a href="#san-pham" class="nav-link"><span data-i18n="nav_products">Sản phẩm</span></a>
+        <a href="#dich-vu" class="nav-link"><span data-i18n="nav_services">Dịch vụ</span></a>
+        <a href="#gioi-thieu" class="nav-link"><span data-i18n="nav_about">Giới thiệu</span></a>
+        <a href="#lien-he" class="nav-link"><span data-i18n="nav_contact">Liên hệ</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="lang-btn" aria-label="Chọn ngôn ngữ / Language">
+          <span data-lang-opt="vi">VI</span>
+          <span class="lang-sep"></span>
+          <span data-lang-opt="en">EN</span>
+        </button>
+        <a href="#lien-he" class="btn btn-primary header-cta"><span data-i18n="cta_contact">Liên hệ ngay</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="hero section">
+    <div data-reveal class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span data-i18n="hero_eyebrow">BẢO MẬT · PHẦN MỀM · AI &amp; BLOCKCHAIN</span>
+    </div>
+    <h1 data-reveal class="hero-title" data-i18n="hero_title">
+      Kiến tạo giải pháp bảo mật &amp; phần mềm đột phá cho doanh nghiệp
+    </h1>
+    <p data-reveal class="hero-sub" data-i18n="hero_sub">
+      VCyber xây dựng những giải pháp công nghệ mạnh mẽ, giúp doanh nghiệp bứt phá trong kỷ nguyên số và vững vàng trước mọi thách thức an ninh mạng.
+    </p>
+    <div data-reveal class="hero-ctas">
+      <a href="#lien-he" class="btn btn-primary"><span data-i18n="hero_cta1">Bắt đầu dự án</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#dich-vu" class="btn btn-ghost" data-i18n="hero_cta2">Khám phá dịch vụ</a>
+    </div>
+
+    <!-- GLOBE STAGE -->
+    <div class="globe-stage" id="globe-stage">
+      <div class="globe-glow" aria-hidden="true"></div>
+      <canvas id="globe-canvas" aria-hidden="true"></canvas>
+
+      <!-- orbiting service / product nodes -->
+      <button data-node data-index="0" data-kind="s" class="node node-s"><span class="node-dot"></span><span data-i18n="node_0">Bảo mật</span></button>
+      <button data-node data-index="1" data-kind="s" class="node node-s"><span class="node-dot"></span><span data-i18n="node_1">Web &amp; Mobile</span></button>
+      <button data-node data-index="2" data-kind="s" class="node node-s"><span class="node-dot"></span><span data-i18n="node_2">ERP</span></button>
+      <button data-node data-index="3" data-kind="s" class="node node-s"><span class="node-dot"></span><span data-i18n="node_3">AI &amp; Blockchain</span></button>
+      <button data-node data-index="4" data-kind="p" class="node node-p"><span class="node-dot"></span><span data-i18n="node_4">Nhãn Điện Tử</span></button>
+      <button data-node data-index="5" data-kind="p" class="node node-p"><span class="node-dot"></span><span data-i18n="node_5">OKI</span></button>
+      <button data-node data-index="6" data-kind="p" class="node node-p"><span class="node-dot"></span><span data-i18n="node_6">OKA</span></button>
+      <button data-node data-index="7" data-kind="p" class="node node-p"><span class="node-dot"></span><span data-i18n="node_7">Tinh Hoa Việt</span></button>
+
+      <!-- Vietnam marker (positioned by script each frame) -->
+      <div data-vnmarker class="vn-marker" aria-hidden="true">
+        <div class="vn-pill">
+          <img src="logo-brand.svg" alt="Vcyber">
+          <span data-i18n="vn_marker">VIỆT NAM</span>
+        </div>
+        <div class="vn-line"></div>
+        <div class="vn-pin"></div>
+      </div>
+
+      <!-- center info card (shown on node click) -->
+      <div class="info-card" id="info-card" hidden>
+        <button type="button" class="info-close" id="info-close" aria-label="Đóng">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="info-icon"><img id="info-icon-img" src="" alt=""></div>
+        <div class="info-kind" id="info-kind"></div>
+        <h3 class="info-title" id="info-title"></h3>
+        <p class="info-desc" id="info-desc"></p>
+        <a class="info-link" id="info-link" href="#dich-vu"><span data-i18n="learn_more">Tìm hiểu thêm</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div data-reveal class="globe-hint">
+      <span class="globe-hint-dot"></span>
+      <span data-i18n="globe_hint">Chạm vào các điểm sáng để khám phá dịch vụ</span>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="section stats-section">
+    <div data-reveal class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label" data-i18n="stat_1">Kinh nghiệm chuyên gia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label" data-i18n="stat_2">Cam kết bảo mật</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">E2E</div>
+        <div class="stat-label" data-i18n="stat_3">Quy trình khép kín</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label" data-i18n="stat_4">Hỗ trợ kỹ thuật</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DATA SECURITY STRIP ===================== -->
+  <section class="section strip-section">
+    <div data-reveal class="security-strip">
+      <div class="security-copy">
+        <h2 data-i18n-html="security_h2">Dữ liệu số của doanh nghiệp<br>đảm bảo <span class="text-grad-purple">100% tính bảo mật</span></h2>
+        <p data-i18n="security_p">VCyber đồng hành xuyên suốt cùng doanh nghiệp trong quá trình chuyển đổi số an toàn — từ đánh giá an ninh, xây dựng phần mềm bảo mật tương thích đến giám sát 24/7.</p>
+      </div>
+      <div class="security-badge">
+        <div class="security-ring"></div>
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#C6B8FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="dich-vu" class="section services-section">
+    <div data-reveal class="section-head">
+      <div>
+        <div class="mono-eyebrow" data-i18n="services_eyebrow">// DỊCH VỤ</div>
+        <h2 class="section-title" data-i18n="services_title">Công nghệ tiên phong</h2>
+        <p class="section-lead" data-i18n="services_lead">Giải pháp toàn diện cho hành trình số hóa an toàn.</p>
+      </div>
+      <div class="head-rule"></div>
+    </div>
+    <div class="services-grid">
+      <div data-reveal data-card class="service-card span-7 accent-left">
+        <img src="ic-security.svg" alt="" class="service-icon lg">
+        <div>
+          <h3 class="service-title" data-i18n="svc1_t">Bảo mật &amp; An toàn dữ liệu số</h3>
+          <p class="service-desc" data-i18n="svc1_d">Từ đánh giá an ninh đến giám sát 24/7, chúng tôi bảo vệ tài sản số của bạn trước mọi thách thức an ninh mạng.</p>
+        </div>
+      </div>
+      <div data-reveal data-card class="service-card span-5 col accent-top">
+        <img src="ic-erp.svg" alt="" class="service-icon">
+        <div>
+          <h3 class="service-title sm" data-i18n="svc2_t">Phát triển Web &amp; Mobile</h3>
+          <p class="service-desc" data-i18n="svc2_d">Ứng dụng hiệu suất cao, ưu tiên trải nghiệm người dùng và khả năng mở rộng linh hoạt trên nền tảng bảo mật.</p>
+        </div>
+      </div>
+      <div data-reveal data-card class="service-card span-5 col accent-bottom">
+        <img src="ic-web.svg" alt="" class="service-icon">
+        <div>
+          <h3 class="service-title sm" data-i18n="svc3_t">Phần mềm doanh nghiệp &amp; ERP</h3>
+          <p class="service-desc" data-i18n="svc3_d">Tối ưu hóa quy trình nội bộ, CRM và hệ thống vận hành thông qua tích hợp thông minh, nâng cao chất lượng đầu vào/ra.</p>
+        </div>
+      </div>
+      <div data-reveal data-card class="service-card span-7 accent-right">
+        <img src="ic-ai.svg" alt="" class="service-icon lg">
+        <div>
+          <h3 class="service-title" data-i18n="svc4_t">Giải pháp AI &amp; Blockchain</h3>
+          <p class="service-desc" data-i18n="svc4_d">Tích hợp AI/LLM để tự động hóa tác vụ và phát triển dApps, Smart Contracts minh bạch và đột phá.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section id="san-pham" class="products-section">
+    <div class="section products-inner">
+      <div data-reveal class="section-head">
+        <div>
+          <div class="mono-eyebrow" data-i18n="products_eyebrow">// SẢN PHẨM</div>
+          <h2 class="section-title" data-i18n="products_title">Sản phẩm tiêu biểu</h2>
+        </div>
+        <a href="#san-pham" class="btn btn-ghost sm"><span data-i18n="see_more">Xem thêm</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="products-grid">
+        <a href="#san-pham" data-reveal data-card class="product-card featured">
+          <span class="product-badge" data-i18n="prod_badge">★ NỔI BẬT</span>
+          <h3 class="product-title" data-i18n="prod1_t">Nhãn Điện Tử Quốc Gia</h3>
+          <p class="product-desc" data-i18n="prod1_d">VCyber là đối tác tin cậy xây dựng và vận hành hệ thống nhãn điện tử quốc gia — số hóa thông tin hàng hóa, tuân thủ pháp luật và minh bạch nguồn gốc sản phẩm.</p>
+        </a>
+        <a href="#san-pham" data-reveal data-card class="product-card">
+          <h3 class="product-title" data-i18n="prod2_t">OKI — Chat Bảo Mật</h3>
+          <p class="product-desc" data-i18n="prod2_d">Giải pháp giao tiếp nội bộ đặc biệt cho doanh nghiệp, nơi khách hàng hoàn toàn tự quản lý nội dung trò chuyện và dữ liệu của mình.</p>
+        </a>
+        <a href="#san-pham" data-reveal data-card class="product-card">
+          <h3 class="product-title" data-i18n="prod3_t">OKA — Cloud Storage</h3>
+          <p class="product-desc" data-i18n="prod3_d">Lưu trữ đám mây thế hệ mới với mã hóa đầu cuối, đảm bảo tính toàn vẹn và quyền riêng tư tuyệt đối cho tài liệu doanh nghiệp.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY CHOOSE US ===================== -->
+  <section id="gioi-thieu" class="section why-section">
+    <div class="why-grid">
+      <div data-reveal class="why-media">
+        <img src="why-choose-us.png" alt="Tại sao chọn VCyber" class="why-img">
+        <div class="why-banner">
+          <p data-i18n="why_banner">Nơi sản phẩm công nghệ giải quyết nỗi lo về bảo mật!</p>
+        </div>
+      </div>
+      <div data-reveal class="why-content">
+        <div class="mono-eyebrow" data-i18n="about_eyebrow">// GIỚI THIỆU</div>
+        <h2 class="section-title" data-i18n="why_title">Tại sao lại chọn VCyber?</h2>
+        <div class="why-underline"></div>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-icon"><img src="ic-why-security.svg" alt=""></div>
+            <div>
+              <h3 data-i18n="why1_t">Chuyên môn An ninh mạng</h3>
+              <p data-i18n-html="why1_d"><a class="accent" href="https://ducnha.work" target="_blank" rel="noopener">Tiến sĩ Nguyễn Đình Đức Nhã</a> trực tiếp tham gia xây dựng sản phẩm cùng các cộng sự hàng đầu trong lĩnh vực Khoa học máy tính.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><img src="ic-why-customer.svg" alt=""></div>
+            <div>
+              <h3 data-i18n="why2_t">Lấy khách hàng làm trung tâm</h3>
+              <p data-i18n-html="why2_d"><span class="accent">VCyber</span> lắng nghe khó khăn của khách hàng trong quản lý dữ liệu, từ đó cung cấp giải pháp phù hợp với mức chi phí tối ưu nhất.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><img src="ic-why-innovation.svg" alt=""></div>
+            <div>
+              <h3 data-i18n="why3_t">Đổi mới liên tục</h3>
+              <p data-i18n-html="why3_d">Đội ngũ <span class="accent">VCyber</span> không ngừng tham gia các dự án khoa học quốc tế về an ninh mạng và kỹ thuật phần mềm để cập nhật kiến thức mới nhất.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CEO QUOTE ===================== -->
+  <section class="ceo-section">
+    <div data-reveal class="ceo-inner">
+      <img src="ceo.jpg" alt="Tiến sĩ Nguyễn Đình Đức Nhã" class="ceo-photo">
+      <div class="ceo-body">
+        <div class="ceo-quote-mark">&ldquo;</div>
+        <p class="ceo-quote" data-i18n="ceo_quote">Đích đến cuối cùng là sự ra đời của VCyber — nơi tận dụng tri thức để giúp doanh nghiệp Việt bứt phá hiệu suất và bảo mật thông tin.</p>
+        <div class="ceo-meta">
+          <div class="ceo-name" data-i18n-html="ceo_name"><a class="accent" href="https://ducnha.work" target="_blank" rel="noopener">Tiến sĩ Nguyễn Đình Đức Nhã</a></div>
+          <div class="ceo-role" data-i18n="ceo_role">CEO &amp; Chuyên gia An ninh mạng</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ECOSYSTEM ===================== -->
+  <section class="section ecosystem-section">
+    <div data-reveal class="ecosystem-card">
+      <p class="ecosystem-lead" data-i18n="eco_lead">Khám phá Hệ sinh thái Công nghệ từ VCyber</p>
+      <div class="ecosystem-feature">
+        <img src="elabel-icon.png" alt="">
+        <span data-i18n="eco_feature">NHÃN ĐIỆN TỬ QUỐC GIA</span>
+      </div>
+      <div class="ecosystem-divider"></div>
+      <div class="ecosystem-partners">
+        <img src="oki.svg" alt="OKI">
+        <img src="oka.svg" alt="OKA">
+        <img src="chua-viet.svg" alt="Chùa Việt">
+        <img src="lucky-map.svg" alt="Lucky Map">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="lien-he" class="site-footer">
+    <div class="footer-inner">
+      <img src="logo-brand.svg" alt="VCyber" class="footer-logo">
+      <nav class="footer-nav" aria-label="Điều hướng chân trang">
+        <a href="#top" class="is-active" data-i18n="nav_home">Trang chủ</a>
+        <a href="#san-pham" data-i18n="nav_products">Sản phẩm</a>
+        <a href="#dich-vu" data-i18n="nav_services">Dịch vụ</a>
+        <a href="#gioi-thieu" data-i18n="nav_about">Giới thiệu</a>
+        <a href="#lien-he" data-i18n="nav_contact">Liên hệ</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:vcybercompany@gmail.com">vcybercompany@gmail.com</a>
+        <a href="tel:+84369369066">+84 369 369 066</a>
+        <span data-i18n="footer_location">Hà Nội, Việt Nam</span>
+      </div>
+      <div class="footer-rule"></div>
+      <p class="footer-copy" data-i18n="footer_copy">© 2026 VCyber. Thiết kế bởi VCyber.</p>
+    </div>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
