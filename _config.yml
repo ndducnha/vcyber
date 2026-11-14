@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll): chỉ publish website đã build, không publish tài liệu nội bộ.
+exclude:
+  - README.md
+  - VCYBER_WEBSITE_MASTER_CONTENT.md
+  - "Vcyber_Logo_Brand_Kit 2"
+  - _src
+  - _legacy
