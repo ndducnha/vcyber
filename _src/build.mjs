@@ -295,6 +295,12 @@ const vSigned = () => `<div class="sheet sheet--doc">
 function visual(kind, lang) {
   switch (kind) {
     case 'home': return photo('night', pouch('front'), lang);
+    case 'macqr': {
+      // Ảnh quảng bá do khách hàng cung cấp: Mạc Triều Trà (ESG Valley) với tem nhãn điện tử. Hiện trọn khung, không cắt.
+      const cap = lang === 'vi' ? 'Hình minh họa nhãn điện tử trên sản phẩm Mạc Triều Trà, ESG Valley' : 'Illustration: electronic label on Mac Trieu Tea, ESG Valley';
+      const alt = lang === 'vi' ? 'Bộ quà trà Mạc Triều Trà của ESG Valley, túi giấy có tem mã QR nhãn điện tử và truy xuất nguồn gốc' : 'Mac Trieu Tea gift set by ESG Valley, with a QR electronic label and traceability sticker on the bag';
+      return `<figure class="hero-visual photo photo--img photo--banner"><img src="/assets/img/hero-mac-trieu-tra-qr-1536.jpg" srcset="/assets/img/hero-mac-trieu-tra-qr-900.jpg 900w, /assets/img/hero-mac-trieu-tra-qr-1536.jpg 1536w" sizes="(min-width: 981px) 58vw, 100vw" width="1536" height="1024" alt="${esc(alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+    }
     case 'mac': {
       // Ảnh sản phẩm thật do khách hàng cung cấp (Mạc Triều Trà, ESG Valley).
       const cap = lang === 'vi' ? 'Hình minh họa mã QR trên ảnh sản phẩm Mạc Triều Trà, ESG Valley' : 'Illustrative QR code on a photo of Mac Trieu Tea, ESG Valley';
@@ -552,6 +558,25 @@ const R = {
       ${box(r, `<form class="tool__form" data-tool="ready" novalidate>${r.groups.map((gr, gi) => `<fieldset class="quiz__group"><legend>${gi + 1}. ${esc(gr.name)}</legend>${gr.q.map((t) => { qn++; return `<div class="quiz__q"><p id="q${qn}">${qn}. ${esc(t)}</p><div class="quiz__opts" role="radiogroup" aria-labelledby="q${qn}"><label><input type="radio" name="q${qn}" value="1" data-group="${gi}"><span>${esc(L.yes)}</span></label><label><input type="radio" name="q${qn}" value="0" data-group="${gi}"><span>${esc(L.no)}</span></label></div></div>`; }).join('')}</fieldset>`).join('')}
         <button class="btn btn--primary" type="submit"><span>${esc(r.submit)}</span></button></form>${out('ready')}${hint(r.hint)}`)}
     </div></div></section>`;
+  },
+
+  // Sơ đồ kiến trúc kết nối dữ liệu: các cột nối nhau bằng mũi tên, có chú thích nét liền / nét đứt.
+  arch(s, lang) {
+    const box = (b) => `<li class="arch__box${b.hl ? ' arch__box--hl' : ''}${b.ref ? ' arch__box--ref' : ''}"><b>${esc(b.t)}</b>${b.d ? `<span>${inline(b.d, lang)}</span>` : ''}</li>`;
+    return `<section class="sec sec--arch${s.tone ? ` sec--${s.tone}` : ''}"${s.id ? ` id="${esc(s.id)}"` : ''}><div class="wrap">${head(s, lang, { center: true })}
+      <div class="arch arch--${s.cols.length}">${s.cols.map((c, i) => `${i ? `<span class="arch__arrow" aria-hidden="true">${icon('arrow', 'ico')}</span>` : ''}<div class="arch__col">
+        <h3 class="arch__h"><span>${i + 1}</span>${esc(c.title)}</h3><ul>${c.items.map(box).join('')}</ul></div>`).join('')}</div>
+      ${s.legend ? `<ul class="arch__legend">${s.legend.map((l, i) => `<li class="arch__leg arch__leg--${i}">${esc(l)}</li>`).join('')}</ul>` : ''}
+      ${note(s.note, lang)}</div></section>`;
+  },
+
+  // Cấu trúc mã GTIN-13: các phần của mã kèm chú thích.
+  gtin(s, lang) {
+    return `${sectionOpen(s)}<div class="wrap split split--center">
+      <div>${eyebrow(s.eyebrow)}<h2 class="sec-title">${inline(s.h2, lang)}</h2><div class="lede">${paras(s.body, lang)}</div></div>
+      <div><div class="gtin" role="img" aria-label="${esc(s.parts.map((p) => p.v).join(' '))}">${s.parts.map((p, i) => `<div class="gtin__p gtin__p--${i}"><span class="gtin__v">${esc(p.v)}</span><span class="gtin__l">${esc(p.l)}</span></div>`).join('')}</div>
+      <ul class="checklist checklist--compact gtin__notes">${s.notes.map((t) => `<li>${icon('tick', 'ico')}<span>${inline(t, lang)}</span></li>`).join('')}</ul></div>
+    </div></section>`;
   },
 
   tiles(s, lang) {
