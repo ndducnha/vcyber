@@ -1,7 +1,7 @@
 # VCyber Technology — website (vcyber.vn)
 
-Website tĩnh song ngữ (VI mặc định tại `/`, EN tại `/en/`), dựng lại theo
-`VCYBER_WEBSITE_MASTER_CONTENT.md` và bộ nhận diện trong `Vcyber_Logo_Brand_Kit 2/`.
+Website tĩnh song ngữ (VI mặc định tại `/`, EN tại `/en/`). Nội dung theo
+`Đề xuất nội dung website vcyber.vn (export).md` (12/2026), giao diện theo bộ nhận diện trong `Vcyber_Logo_Brand_Kit 2/`.
 HTML được sinh sẵn bởi một script Node không phụ thuộc package, nên deploy thẳng
 lên GitHub Pages, không cần bước build trên server.
 
@@ -12,12 +12,13 @@ _src/                     nguồn (Jekyll của GitHub Pages bỏ qua thư mục
   content/vi.mjs          TOÀN BỘ nội dung tiếng Việt  ← sửa nội dung ở đây
   content/en.mjs          bản tiếng Anh, cùng cấu trúc với vi.mjs
   routes.mjs              bảng URL VI/EN của mọi trang
-  products.mjs            tên, badge, biểu tượng của 5 sản phẩm (nền tảng truy xuất & nhãn điện tử, OKI, OKA, Tinh Hoa Việt, Lucky Map)
+  products.mjs            tên, badge, biểu tượng của 4 sản phẩm khác (OKA, OKI, Tinh Hoa Việt, Lucky Map)
   icons.mjs               bộ icon SVG
   build.mjs               trình sinh HTML (layout + các loại section)
+  standalone/oka.vi.html  landing OKA viết tay, build chép nguyên vào /san-pham/oka/ ← sửa trang OKA (VI) ở đây
   check-links.mjs         kiểm tra link/anchor nội bộ sau khi build
 assets/css/site.css       giao diện (biến màu ở :root)
-assets/js/site.js         menu, dropdown, lọc bài viết, form liên hệ
+assets/js/site.js         menu, dropdown, lọc bài viết, form liên hệ, 5 công cụ ở /cong-cu/
 assets/brand|products|img logo, biểu tượng ứng dụng, ảnh founder, ảnh OG
 index.html, en/, giai-phap/, …  ← FILE SINH RA, không sửa tay
 _legacy/                  website cũ (giữ lại để tham chiếu, không được index)
@@ -36,6 +37,8 @@ Yêu cầu Node ≥ 18. Mỗi trang là một mảng `sections`; mỗi section c
 Liên kết nội bộ viết dạng `'@id'` (ví dụ `'@traceability'`, `'@contact?topic=elabel'`),
 build sẽ tự đổi sang URL đúng ngôn ngữ. Khi thêm/sửa chuỗi ở `vi.mjs`, sửa chuỗi
 tương ứng ở `en.mjs` (hai file phải cùng cấu trúc). Không dùng dấu gạch dài (—), gạch ngắn (–) hay "--" trong nội dung: build sẽ báo lỗi.
+
+URL cũ (trước 12/2026) được giữ bằng trang chuyển hướng `noindex`, khai báo ở `REDIRECTS` trong `build.mjs`.
 
 ## Deploy (GitHub Pages)
 
@@ -59,7 +62,7 @@ trình duyệt, rồi mở ứng dụng email của người dùng với nội d
 ## Cần xác nhận trước khi public (Phần AB của tài liệu nội dung)
 
 - [x] Email liên hệ: `vcyber.company@gmail.com`.
-- [ ] Số điện thoại: đang dùng `+84 369 369 066` (OKI/Google Play công bố số khác).
+- [x] Hotline: `0946 678 911`. Địa điểm: Hà Nội và TP. Hồ Chí Minh.
 - [ ] Tên pháp lý, địa chỉ đăng ký: chưa đưa lên footer.
 - [ ] Nền tảng truy xuất & nhãn điện tử VCyber (trước đây là VLabel): xác nhận tên gọi chính thức, link web/ứng dụng di động mới nếu có (hiện chưa đặt link ngoài).
 - [ ] Lucky Map: chưa có biểu tượng chính thức (đang dùng ký hiệu chữ "LM").

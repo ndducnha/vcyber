@@ -1,0 +1,18 @@
+# GitLab Pages: publish website đã build sẵn (HTML trong repo), bỏ tài liệu nội bộ và mã nguồn build.
+# HTML dùng đường dẫn tuyệt đối (/assets/...), nên site cần chạy ở gốc tên miền:
+# bật "Use unique domain" (Settings → Pages) hoặc gắn tên miền riêng.
+pages:
+  image: alpine:latest
+  stage: deploy
+  script:
+    - mkdir -p public
+    - >
+      tar --exclude=./public --exclude=./.git --exclude=./_src --exclude=./_legacy --exclude=./_dist
+      --exclude="./Vcyber_Logo_Brand_Kit 2" --exclude="./*.md" --exclude=./_config.yml --exclude=./CNAME
+      --exclude=./.gitlab-ci.yml --exclude=./.gitignore -cf - . | tar -xf - -C public
+    - ls public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
