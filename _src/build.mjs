@@ -331,7 +331,7 @@ const R = {
     const H = s.h1 ? 'h1' : 'h2';
     return `<section class="hero${s.variant === 'home' ? ' hero--home' : ''}${compact ? ' hero--compact' : ''}${side ? '' : ' hero--solo'}"${s.id ? ` id="${s.id}"` : ''}>
       <div class="wrap"><div class="hero__grid">
-        <div class="hero__copy">${eyebrow(s.eyebrow)}<${H} class="hero__title">${inline(s.h1 || s.h2, lang)}</${H}>${s.lead ? `<p class="hero__lead">${esc(s.lead)}</p>` : ''}<div class="hero__body">${paras(s.body, lang)}</div>${ctas(s.ctas, lang)}
+        <div class="hero__copy">${eyebrow(s.eyebrow)}<${H} class="hero__title">${inline(s.h1 || s.h2, lang)}</${H}>${s.lead ? `<p class="hero__lead">${esc(s.lead)}</p>` : ''}<div class="hero__body">${paras(s.body, lang)}</div>${s.decrees ? `<ul class="decrees">${s.decrees.map((d) => `<li><a class="decree" href="${esc(resolve(d.href, lang))}"><span class="decree__no">${esc(d.no)}</span><span class="decree__date">${esc(d.date)}</span><span class="decree__d">${esc(d.d)}</span><span class="decree__go">${icon('arrow', 'ico')}</span></a></li>`).join('')}</ul>` : ''}${ctas(s.ctas, lang)}
         ${s.tags ? `<ul class="tagrow" aria-label="${esc(s.eyebrow || '')}">${s.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
         ${side}
       </div></div></section>`;
