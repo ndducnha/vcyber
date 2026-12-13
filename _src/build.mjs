@@ -298,8 +298,8 @@ function visual(kind, lang) {
     case 'macqr': {
       // Ảnh quảng bá do khách hàng cung cấp: Mạc Triều Trà (ESG Valley) với tem nhãn điện tử. Hiện trọn khung, không cắt.
       const cap = lang === 'vi' ? 'Hình minh họa nhãn điện tử trên sản phẩm Mạc Triều Trà, ESG Valley' : 'Illustration: electronic label on Mac Trieu Tea, ESG Valley';
-      const alt = lang === 'vi' ? 'Bộ quà trà Mạc Triều Trà của ESG Valley, túi giấy có tem mã QR nhãn điện tử và truy xuất nguồn gốc' : 'Mac Trieu Tea gift set by ESG Valley, with a QR electronic label and traceability sticker on the bag';
-      return `<figure class="hero-visual photo photo--img photo--banner"><img src="/assets/img/hero-mac-trieu-tra-qr-1536.jpg" srcset="/assets/img/hero-mac-trieu-tra-qr-900.jpg 900w, /assets/img/hero-mac-trieu-tra-qr-1536.jpg 1536w" sizes="(min-width: 981px) 58vw, 100vw" width="1536" height="1024" alt="${esc(alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+      const alt = lang === 'vi' ? 'Túi giấy Mạc Triều Trà của ESG Valley với tem mã QR nhãn điện tử và truy xuất nguồn gốc, quét mở bản demo VCyber' : 'Mac Trieu Tea paper bag by ESG Valley with a QR electronic label and traceability sticker that opens the VCyber demo';
+      return `<figure class="hero-visual photo photo--img photo--banner photo--tall"><img src="/assets/img/hero-nhan-dien-tu-1372.jpg" srcset="/assets/img/hero-nhan-dien-tu-820.jpg 820w, /assets/img/hero-nhan-dien-tu-1372.jpg 1372w" sizes="(min-width: 981px) 52vw, 100vw" width="1372" height="1147" alt="${esc(alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
     }
     case 'mac': {
       // Ảnh sản phẩm thật do khách hàng cung cấp (Mạc Triều Trà, ESG Valley).
@@ -867,7 +867,21 @@ function lintDashes(node, path) {
 for (const [lang, C] of Object.entries(LANGS)) lintDashes(C, lang);
 
 // ------------------------------------------------------------------ write
+// BASE: tiền tố đường dẫn khi site chạy trong thư mục con (ví dụ GitHub Pages /vcyber).
+//   BASE=/vcyber node _src/build.mjs
+// Mặc định rỗng: site chạy ở gốc tên miền như bản commit trong repo.
+const BASE = (process.env.BASE || '').replace(/\/$/, '');
+function withBase(html) {
+  if (!BASE) return html;
+  return html
+    .replace(/(\s(?:href|src|action))="\/(?!\/)/g, `$1="${BASE}/`)
+    .replace(/(\ssrcset)="([^"]+)"/g, (_, a, v) => `${a}="${v.split(',').map((x) => x.trim().replace(/^\/(?!\/)/, `${BASE}/`)).join(', ')}"`)
+    .replace(/url=\/(?!\/)/g, `url=${BASE}/`)
+    .replace(/'\/en\//g, `'${BASE}/en/`);
+}
+
 function out(path, html) {
+  if (path.endsWith('.html') || path.endsWith('/')) html = withBase(html);
   const file = join(ROOT, path.endsWith('/') ? path + 'index.html' : path);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);

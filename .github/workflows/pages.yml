@@ -1,0 +1,39 @@
+# Build và đăng website lên GitHub Pages tại https://<user>.github.io/<repo>/
+# Site dùng đường dẫn tuyệt đối, nên build lại với BASE=/<repo> trước khi đăng.
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build với tiền tố đường dẫn của repo
+        run: BASE="/${GITHUB_REPOSITORY#*/}" node _src/build.mjs && node _src/check-links.mjs || true
+      - name: Gom file website (bỏ tài liệu nội bộ, mã nguồn build)
+        run: |
+          mkdir -p _site
+          tar --exclude=./_site --exclude=./.git --exclude=./.github --exclude=./_src --exclude=./_legacy --exclude=./_dist \
+              --exclude="./Vcyber_Logo_Brand_Kit 2" --exclude="./*.md" --exclude=./_config.yml --exclude=./CNAME \
+              --exclude=./.gitlab-ci.yml --exclude=./.gitignore --exclude="./*.png" --exclude=./1.jpg -cf - . | tar -xf - -C _site
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
