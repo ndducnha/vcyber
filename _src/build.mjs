@@ -307,7 +307,7 @@ const vSigned = () => `<div class="sheet sheet--doc">
 
 function visual(kind, lang) {
   switch (kind) {
-    case 'home': return photo('studio', pouch('front'), lang);
+    case 'home': return photo('night', pouch('front'), lang);
     case 'barcode': return photo('studio', box(), lang);
     case 'trace': return photo('wood', jar(), lang);
     case 'label': return photo('studio', pouch('back'), lang);
@@ -558,8 +558,24 @@ const R = {
     </div></div></section>`;
   },
 
+  tiles(s, lang) {
+    return `<section class="sec sec--tiles"${s.id ? ` id="${esc(s.id)}"` : ''}><div class="wrap">${head(s, lang, { center: true })}
+      <ul class="tiles tiles--${s.items.length}">${s.items.map((it, i) => `<li class="tile tile--${i % 6}"><a href="${esc(resolve(it.href, lang))}">
+        <span class="tile__t">${esc(it.t)}</span><span class="tile__d">${inline(it.d, lang)}</span><span class="tile__go">${icon('arrow', 'ico')}</span></a></li>`).join('')}</ul>
+      ${s.foot ? `<p class="tiles__foot">${inline(s.foot, lang)}</p>` : ''}</div></section>`;
+  },
+
+  help(s, lang) {
+    const V = { box, jar, bag, carton, pouch: () => pouch('front'), back: () => pouch('back') };
+    const card = (it) => `<a class="help__card${it.visual ? ' help__card--img' : ''}" href="${esc(resolve(it.href, lang))}">${it.visual ? `<span class="help__img">${V[it.visual]()}</span>` : ''}<span class="help__t">${esc(it.t)}</span><span class="help__go">${icon('arrow', 'ico')}</span></a>`;
+    const [a, b, c, d] = s.items;
+    return `<section class="sec sec--help"${s.id ? ` id="${esc(s.id)}"` : ''}><div class="wrap">
+      <h2 class="help__title">${esc(s.h2)}</h2>${s.intro ? `<p class="help__intro">${inline(s.intro, lang)}</p>` : ''}
+      <div class="help"><div class="help__col">${card(a)}${card(b)}</div><div class="help__col">${card(c)}${card(d)}</div></div></div></section>`;
+  },
+
   cta(s, lang) {
-    return `<section class="sec sec--cta"><div class="cta-band"><div class="wrap">
+    return `<section class="sec sec--cta"><div class="cta-band${s.variant ? ` cta-band--${s.variant}` : ''}"><div class="wrap">
       <h2>${inline(s.h2, lang)}</h2>${s.body ? `<p>${inline(s.body, lang)}</p>` : ''}${ctas(s.ctas, lang)}
     </div></div></section>`;
   },
