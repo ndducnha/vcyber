@@ -308,6 +308,12 @@ const vSigned = () => `<div class="sheet sheet--doc">
 function visual(kind, lang) {
   switch (kind) {
     case 'home': return photo('night', pouch('front'), lang);
+    case 'mac': {
+      // Ảnh sản phẩm thật do khách hàng cung cấp (Mạc Triều Trà, ESG Valley).
+      const cap = lang === 'vi' ? 'Sản phẩm: Mạc Triều Trà, ESG Valley' : 'Product: Mac Trieu Tea, ESG Valley';
+      const alt = lang === 'vi' ? 'Hộp quà trà Mạc Triều Trà và túi giấy của ESG Valley' : 'Mac Trieu Tea gift box and paper bag by ESG Valley';
+      return `<figure class="hero-visual photo photo--img"><img src="/assets/img/hero-mac-trieu-tra-1800.jpg" srcset="/assets/img/hero-mac-trieu-tra-960.jpg 960w, /assets/img/hero-mac-trieu-tra-1800.jpg 1800w" sizes="(min-width: 981px) 60vw, 100vw" width="1800" height="1156" alt="${esc(alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+    }
     case 'barcode': return photo('studio', box(), lang);
     case 'trace': return photo('wood', jar(), lang);
     case 'label': return photo('studio', pouch('back'), lang);

@@ -159,7 +159,7 @@ export default {
       title: 'VCyber | Traceability and e-labels under Decrees 37 and 372',
       description: 'Traceability, electronic labels, barcodes and digital product passports under Decree 37/2026, plus National Platform and UID connection under Decree 372/2026.',
       sections: [
-        { type: 'hero', variant: 'home', visual: 'home',
+        { type: 'hero', variant: 'home', visual: 'mac',
           eyebrow: 'Decree 37/2026/ND-CP · Decree 372/2026/ND-CP',
           h1: 'Traceability and electronic labels under Decree 37',
           body: ['Decree 37 has been in force since 23/01/2026 and governs barcodes, traceability, electronic labels and digital product passports. Decree 372 applies from 01/01/2027 and puts the National Platform and UID codes into operation. VCyber helps businesses meet both on a single set of product data, so each piece of information is declared only once.'],

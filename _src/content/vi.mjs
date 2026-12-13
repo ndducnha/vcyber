@@ -157,7 +157,7 @@ export default {
       title: 'VCyber | Truy xuất nguồn gốc, nhãn điện tử theo Nghị định 37 và 372',
       description: 'Truy xuất nguồn gốc, nhãn điện tử, mã số mã vạch và hộ chiếu số theo Nghị định 37/2026, kết nối Nền tảng quốc gia và mã UID theo Nghị định 372/2026.',
       sections: [
-        { type: 'hero', variant: 'home', visual: 'home',
+        { type: 'hero', variant: 'home', visual: 'mac',
           eyebrow: 'Nghị định 37/2026/NĐ-CP · Nghị định 372/2026/NĐ-CP',
           h1: 'Truy xuất nguồn gốc và nhãn điện tử theo Nghị định 37',
           body: ['Nghị định 37 có hiệu lực từ 23/01/2026, quy định mã số mã vạch, truy xuất nguồn gốc, nhãn điện tử và hộ chiếu số. Nghị định 372 áp dụng từ 01/01/2027, đưa Nền tảng quốc gia và mã UID vào vận hành. VCyber giúp doanh nghiệp đáp ứng cả hai văn bản trên cùng một bộ dữ liệu sản phẩm, để mỗi thông tin chỉ phải khai một lần.'],
