@@ -12,7 +12,7 @@
 // cấp mã hay cấp UID. Chưa có số liệu thật thì không đưa khối số liệu.
 // =====================================================================
 
-const EMAIL = 'vcyber.company@gmail.com';
+const EMAIL = 'nha.ndd@vcyber.vn';
 const DEMO = 'https://demo.vcyber.vn';   // bản demo nền tảng truy xuất & nhãn điện tử
 
 // 5 cam kết minh bạch: dùng ở trang chủ, bảng giá, về VCyber.

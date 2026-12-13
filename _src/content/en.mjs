@@ -14,7 +14,7 @@
 // No em dash, en dash or double hyphen in strings: the build throws.
 // =====================================================================
 
-const EMAIL = 'vcyber.company@gmail.com';
+const EMAIL = 'nha.ndd@vcyber.vn';
 const DEMO = 'https://demo.vcyber.vn';   // traceability & e-label platform demo
 
 // 5 transparency commitments: used on home, pricing, about.

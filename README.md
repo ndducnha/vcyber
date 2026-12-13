@@ -61,7 +61,7 @@ trình duyệt, rồi mở ứng dụng email của người dùng với nội d
 
 ## Cần xác nhận trước khi public (Phần AB của tài liệu nội dung)
 
-- [x] Email liên hệ: `vcyber.company@gmail.com`.
+- [x] Email liên hệ: `nha.ndd@vcyber.vn`.
 - [x] Hotline: `0946 678 911`. Địa điểm: Hà Nội và TP. Hồ Chí Minh.
 - [ ] Tên pháp lý, địa chỉ đăng ký: chưa đưa lên footer.
 - [ ] Nền tảng truy xuất & nhãn điện tử VCyber (trước đây là VLabel): xác nhận tên gọi chính thức, link web/ứng dụng di động mới nếu có (hiện chưa đặt link ngoài).
