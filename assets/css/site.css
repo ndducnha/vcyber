@@ -1354,3 +1354,10 @@ main:has(> .sec--compact:last-child) + .site-footer { margin-top: 0; }
 .hero--home .photo--banner img { object-position: 50% 50%; }
 
 .photo--tall, .hero--home .photo--tall { aspect-ratio: 1372 / 1147; }
+
+/* Bản viết lại 12/2026: chú thích dưới CTA, bước 6 và 7 cột */
+.cta-band__small { margin-top: 14px; font-size: .9rem; opacity: .85; }
+.steps--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps--7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .steps--6, .steps--7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps--6, .steps--7 { grid-template-columns: minmax(0, 1fr); } }

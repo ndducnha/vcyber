@@ -130,7 +130,7 @@
       var v = function (n) { return (f[n].value || '').trim(); };
       var checks = {
         name: v('name').length >= 2,
-        phone: /^[+()\d\s.-]{8,20}$/.test(v('phone')),
+        phone: v('phone') ? /^[+()\d\s.-]{8,20}$/.test(v('phone')) : !!v('email'),
         email: !v('email') || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')),
         interest: checked('interest').length > 0,
         consent: f.consent.checked,
@@ -167,7 +167,7 @@
       var lines = [
         labels.name + ': ' + f.name.value.trim(),
         labels.org + ': ' + (f.org.value.trim() || '-'),
-        labels.phone + ': ' + f.phone.value.trim(),
+        labels.phone + ': ' + (f.phone.value.trim() || '-'),
         labels.email + ': ' + (f.email.value.trim() || '-'),
         labels.product + ': ' + (f.product.value.trim() || '-'),
         labels.market + ': ' + (labelsOf('market') || '-'),

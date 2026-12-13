@@ -469,7 +469,7 @@ const R = {
 
   checklist(s, lang) {
     return `${sectionOpen(s)}<div class="wrap split">
-      <div>${eyebrow(s.eyebrow)}<h2 class="sec-title">${inline(s.h2, lang)}</h2></div>
+      <div>${eyebrow(s.eyebrow)}<h2 class="sec-title">${inline(s.h2, lang)}</h2>${s.intro ? `<div class="sec-intro">${paras(s.intro, lang)}</div>` : ''}</div>
       <div><ul class="checklist">${s.items.map((t) => `<li>${icon('tick', 'ico')}<span>${inline(t, lang)}</span></li>`).join('')}</ul>${note(s.note, lang)}</div>
     </div></section>`;
   },
@@ -598,6 +598,7 @@ const R = {
   cta(s, lang) {
     return `<section class="sec sec--cta"><div class="cta-band${s.variant ? ` cta-band--${s.variant}` : ''}"><div class="wrap">
       <h2>${inline(s.h2, lang)}</h2>${s.body ? `<p>${inline(s.body, lang)}</p>` : ''}${ctas(s.ctas, lang)}
+      ${s.small ? `<p class="cta-band__small">${inline(s.small, lang)}</p>` : ''}
     </div></div></section>`;
   },
 
@@ -620,7 +621,7 @@ const R = {
   contact(s, lang) {
     const C = LANGS[lang];
     const f = s.form;
-    const tag = (req) => `<span class="field__req">${req ? '*' : `(${esc(f.optional)})`}</span>`;
+    const tag = (req) => `<span class="field__req">${req === 'either' ? `(${esc(f.either)})` : req ? '*' : `(${esc(f.optional)})`}</span>`;
     const field = (name, label, req, input) => `<div class="field" data-field="${name}"><label for="f-${name}">${esc(label)} ${tag(req)}</label>${input}<p class="field__err" id="e-${name}" hidden></p></div>`;
     const group = (name, label, req, opts, extra = '') => `<fieldset class="field field--group" data-field="${name}"${req ? ` aria-describedby="e-${name}"` : ''}><legend>${esc(label)} ${req ? tag(true) : ''}${extra}${req ? '' : tag(false)}</legend>
       <div class="opts">${opts.map((o) => `<label class="opt"><input type="checkbox" name="${name}" value="${esc(o.value)}"><span>${esc(o.label)}</span></label>`).join('')}</div><p class="field__err" id="e-${name}" hidden></p></fieldset>`;
@@ -641,8 +642,8 @@ const R = {
             ${field('org', f.org, false, `<input id="f-org" name="org" type="text" autocomplete="organization">`)}
           </div>
           <div class="form__row">
-            ${field('phone', f.phone, true, `<input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone">`)}
-            ${field('email', f.email, false, `<input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">`)}
+            ${field('phone', f.phone, 'either', `<input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone">`)}
+            ${field('email', f.email, 'either', `<input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">`)}
           </div>
           ${field('product', f.product, false, `<input id="f-product" name="product" type="text" placeholder="${esc(f.productPlaceholder)}">`)}
           ${group('market', f.market, false, s.markets)}
