@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { ROUTES, VIRTUAL_PARENTS, SITE_URL } from './routes.mjs';
 import { PRODUCTS } from './products.mjs';
 import { icon } from './icons.mjs';
+import { qrPretty } from './qr.mjs';
 import vi from './content/vi.mjs';
 import en from './content/en.mjs';
 
@@ -111,23 +112,6 @@ function ean13Svg(code) {
   return `<svg class="ean" viewBox="0 0 117 72" role="img" aria-label="EAN-13 ${code}"><g fill="currentColor">${bars}</g><g class="ean__t">${t(5, d[0])}${t(35, code.slice(1, 7))}${t(81, code.slice(7))}</g></svg>`;
 }
 
-// Hình QR minh họa: ba ô định vị, vạch thời gian, phần dữ liệu sinh giả ngẫu nhiên cố định.
-function qrSvg(seed = 7) {
-  const N = 25, on = new Set();
-  const finder = (ox, oy) => { for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) { const e = x === 0 || y === 0 || x === 6 || y === 6; const c = x >= 2 && x <= 4 && y >= 2 && y <= 4; if (e || c) on.add(`${ox + x},${oy + y}`); } };
-  const reserved = (x, y) => (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8) || (x >= 16 && x <= 20 && y >= 16 && y <= 20);
-  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
-  for (let i = 8; i < N - 8; i += 2) { on.add(`${i},6`); on.add(`6,${i}`); }
-  for (let y = 16; y <= 20; y++) for (let x = 16; x <= 20; x++) if (x === 16 || y === 16 || x === 20 || y === 20 || (x === 18 && y === 18)) on.add(`${x},${y}`);
-  let r = seed;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    if (reserved(x, y) || x === 6 || y === 6) continue;
-    r = (r * 1103515245 + 12345) % 2147483648;
-    if ((r >> 16) % 100 < 47) on.add(`${x},${y}`);
-  }
-  const rects = [...on].map((k) => { const [x, y] = k.split(','); return `<rect x="${x}" y="${y}" width="1" height="1"/>`; }).join('');
-  return `<svg class="qr" viewBox="-2 -2 29 29" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="currentColor">${rects}</g></svg>`;
-}
 
 
 
@@ -141,6 +125,9 @@ function seal() {
 }
 
 const GTIN = '9506000134352';
+// Mã QR thật (quét được), trỏ tới bản demo nền tảng truy xuất và nhãn điện tử.
+const QR_URL = 'https://demo.vcyber.vn';
+const qrReal = (color = '#111') => qrPretty(QR_URL, { color, eye: color });
 const photo = (surface, inner, lang) => `<figure class="hero-visual photo photo--${surface}">${inner}<figcaption>${esc(LANGS[lang].ui.illustrative)}</figcaption></figure>`;
 
 // ---------- Sản phẩm thật có mã QR (SVG có đổ bóng, ánh sáng, chất liệu) ----------
@@ -160,7 +147,7 @@ function pouch(side) {
     ${T(200, 176, 'TÚI LỌC · 25 × 10 G', `${F} font-size="9" font-weight="600" letter-spacing="2" fill="#cfe3d6" text-anchor="middle"`)}
     <g transform="translate(200,232)"><path d="M0,0 C-30,-6 -46,-26 -42,-42 C-20,-40 -4,-24 0,0Z" fill="#8fc49f"/><path d="M0,0 C26,-10 36,-32 30,-46 C10,-40 -2,-22 0,0Z" fill="#b9dfc2"/><path d="M-21,-21 L0,0 M15,-23 L0,0" stroke="#2c6a4c" stroke-width="1"/><path d="M0,0 V12" stroke="#8fc49f" stroke-width="2"/></g>
     <rect x="126" y="256" width="148" height="76" rx="4" fill="#fbfaf4"/>
-    <g style="color:#111">${nest(qrSvg(9), 132, 262, 62, 62)}</g>
+    <g style="color:#111">${nest(qrReal(), 132, 262, 62, 62)}</g>
     ${T(200, 280, 'Quét mã để xem', `${F} font-size="7.2" font-weight="700" fill="#111"`)}
     ${T(200, 291, 'nhãn điện tử', `${F} font-size="7.2" font-weight="700" fill="#111"`)}
     ${T(200, 310, 'Lô 261122A1', `${MONO} font-size="7.6" font-weight="700" fill="#222"`)}
@@ -171,7 +158,7 @@ function pouch(side) {
     <line x1="132" y1="124" x2="268" y2="124" stroke="#111"/>
     ${['Thành phần: 100% lá trà xanh.', 'Khối lượng tịnh: 250 g.', 'Chịu trách nhiệm: Công ty CP', 'Thực phẩm Mẫu, Bình Dương.', 'Xuất xứ: Việt Nam.'].map((t, i) => T(132, 138 + i * 11, t, 'font-family="Arial, sans-serif" font-size="7.4" fill="#222"')).join('')}
     <rect x="132" y="200" width="136" height="70" rx="3" fill="none" stroke="#111" stroke-width="1.4"/>
-    <g style="color:#111">${nest(qrSvg(5), 137, 205, 60, 60)}</g>
+    <g style="color:#111">${nest(qrReal(), 137, 205, 60, 60)}</g>
     ${T(201, 222, 'Quét mã để xem', `${F} font-size="6.6" font-weight="700" fill="#111"`)}
     ${T(201, 232, 'nhãn điện tử', `${F} font-size="6.6" font-weight="700" fill="#111"`)}
     ${['Hướng dẫn sử dụng,', 'bảo quản, cảnh báo,', 'thông tin lô.'].map((t, i) => T(202, 246 + i * 9, t, 'font-family="Arial, sans-serif" font-size="6.6" fill="#444"')).join('')}
@@ -207,7 +194,7 @@ function jar() {
     ${T(200, 196, 'MẬT ONG', `${F} font-size="15" font-weight="800" letter-spacing="3" fill="#5a2d05" text-anchor="middle"`)}
     ${T(200, 216, 'hoa nhãn Hưng Yên', `${SERIF} font-size="12" font-style="italic" fill="#7a4a10" text-anchor="middle"`)}
     <line x1="150" y1="224" x2="250" y2="224" stroke="#c49a4a"/>
-    <g style="color:#1a1a1a">${nest(qrSvg(21), 140, 230, 54, 54)}</g>
+    <g style="color:#1a1a1a">${nest(qrReal(), 140, 230, 54, 54)}</g>
     ${T(202, 246, 'Truy xuất lô', `${F} font-size="8" font-weight="700" fill="#3a2a10"`)}
     ${T(202, 258, '261122A1', `${MONO} font-size="9" font-weight="800" fill="#1a1a1a"`)}
     ${T(202, 271, 'Quét để xem', `${F} font-size="7" fill="#5a4a2a"`)}
@@ -236,7 +223,7 @@ function box() {
       <rect width="90" height="200" fill="#efe4cc"/>
       ${T(45, 22, 'Quét mã để xem', `${F} font-size="6.8" font-weight="700" fill="#2a1a10" text-anchor="middle"`)}
       ${T(45, 31, 'nhãn điện tử', `${F} font-size="6.8" font-weight="700" fill="#2a1a10" text-anchor="middle"`)}
-      <g style="color:#111">${nest(qrSvg(31), 19, 38, 52, 52)}</g>
+      <g style="color:#111">${nest(qrReal(), 19, 38, 52, 52)}</g>
       ${T(45, 104, 'Lô 261122A1', `${MONO} font-size="6.6" font-weight="700" fill="#222" text-anchor="middle"`)}
       ${T(45, 113, 'HSD 22/11/2027', `${MONO} font-size="6.6" fill="#222" text-anchor="middle"`)}
       <rect x="8" y="128" width="74" height="54" fill="#fff"/>
@@ -264,7 +251,7 @@ function bag() {
     ${T(200, 196, 'ROBUSTA · ĐẮK LẮK', `${F} font-size="7.6" font-weight="700" letter-spacing="1.5" fill="#c9a24a" text-anchor="middle"`)}
     ${T(200, 216, '500 G · WHOLE BEAN', `${F} font-size="7.6" letter-spacing="1" fill="#ddd" text-anchor="middle"`)}
     <g transform="rotate(-3 200 290)"><rect x="140" y="250" width="120" height="80" fill="#fffdf7"/>
-      <g style="color:#111">${nest(qrSvg(13), 146, 256, 54, 54)}</g>
+      <g style="color:#111">${nest(qrReal(), 146, 256, 54, 54)}</g>
       ${T(206, 270, 'DIGITAL', `${F} font-size="7.6" font-weight="800" letter-spacing="1" fill="#111"`)}
       ${T(206, 280, 'PRODUCT', `${F} font-size="7.6" font-weight="800" letter-spacing="1" fill="#111"`)}
       ${T(206, 290, 'PASSPORT', `${F} font-size="7.6" font-weight="800" letter-spacing="1" fill="#111"`)}
@@ -289,7 +276,7 @@ function carton() {
       ${T(60, 48, 'tiệt trùng · 1 lít', `${SERIF} font-size="9" font-style="italic" fill="#3a5a8a" text-anchor="middle"`)}
       <text x="7" y="70" ${MONO} font-weight="800" font-size="7.6" letter-spacing=".6" fill="url(#dm2)">LOT 261122A1</text>
       <text x="7" y="81" ${MONO} font-weight="800" font-size="7.6" letter-spacing=".6" fill="url(#dm2)">HSD 22.11.27</text>
-      <g style="color:#1d1f24">${nest(qrSvg(17), 84, 58, 30, 30)}</g>
+      <g style="color:#1d1f24">${nest(qrReal(), 84, 58, 30, 30)}</g>
       ${T(60, 164, 'Quét mã để xem', `${F} font-size="7" font-weight="700" fill="#fff" text-anchor="middle"`)}
       ${T(60, 174, 'nhãn điện tử', `${F} font-size="7" font-weight="700" fill="#fff" text-anchor="middle"`)}
     </g>
@@ -315,7 +302,7 @@ function visual(kind, lang) {
         ? { a: 'Quét mã để xem', b: 'nhãn điện tử', c: 'Nguồn gốc · Lô 261122A1' }
         : { a: 'Scan to view the', b: 'electronic label', c: 'Origin · Batch 261122A1' };
       const alt = lang === 'vi' ? 'Hộp quà trà Mạc Triều Trà và túi giấy của ESG Valley' : 'Mac Trieu Tea gift box and paper bag by ESG Valley';
-      return `<figure class="hero-visual photo photo--img"><img src="/assets/img/hero-mac-trieu-tra-1800.jpg" srcset="/assets/img/hero-mac-trieu-tra-960.jpg 960w, /assets/img/hero-mac-trieu-tra-1800.jpg 1800w" sizes="(min-width: 981px) 60vw, 100vw" width="1800" height="1156" alt="${esc(alt)}" fetchpriority="high" decoding="async"><div class="qr-tag" aria-hidden="true">${qrSvg(9)}<p><b>${esc(tag.a)}</b><b>${esc(tag.b)}</b><span>${esc(tag.c)}</span></p></div><figcaption>${esc(cap)}</figcaption></figure>`;
+      return `<figure class="hero-visual photo photo--img"><img src="/assets/img/hero-mac-trieu-tra-1800.jpg" srcset="/assets/img/hero-mac-trieu-tra-960.jpg 960w, /assets/img/hero-mac-trieu-tra-1800.jpg 1800w" sizes="(min-width: 981px) 60vw, 100vw" width="1800" height="1156" alt="${esc(alt)}" fetchpriority="high" decoding="async"><div class="qr-tag">${qrPretty(QR_URL, { logo: '/assets/brand/Vcyber_Logo_128.webp' })}<p><b>${esc(tag.a)}</b><b>${esc(tag.b)}</b><span>${esc(tag.c)}</span></p></div><figcaption>${esc(cap)}</figcaption></figure>`;
     }
     case 'barcode': return photo('studio', box(), lang);
     case 'trace': return photo('wood', jar(), lang);

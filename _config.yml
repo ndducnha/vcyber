@@ -5,3 +5,6 @@ exclude:
   - "Vcyber_Logo_Brand_Kit 2"
   - _src
   - _legacy
+  - "Đề xuất nội dung website vcyber.vn (export).md"
+  - .gitlab-ci.yml
+  - 1.jpg
