@@ -310,9 +310,12 @@ function visual(kind, lang) {
     case 'home': return photo('night', pouch('front'), lang);
     case 'mac': {
       // Ảnh sản phẩm thật do khách hàng cung cấp (Mạc Triều Trà, ESG Valley).
-      const cap = lang === 'vi' ? 'Sản phẩm: Mạc Triều Trà, ESG Valley' : 'Product: Mac Trieu Tea, ESG Valley';
+      const cap = lang === 'vi' ? 'Hình minh họa mã QR trên ảnh sản phẩm Mạc Triều Trà, ESG Valley' : 'Illustrative QR code on a photo of Mac Trieu Tea, ESG Valley';
+      const tag = lang === 'vi'
+        ? { a: 'Quét mã để xem', b: 'nhãn điện tử', c: 'Nguồn gốc · Lô 261122A1' }
+        : { a: 'Scan to view the', b: 'electronic label', c: 'Origin · Batch 261122A1' };
       const alt = lang === 'vi' ? 'Hộp quà trà Mạc Triều Trà và túi giấy của ESG Valley' : 'Mac Trieu Tea gift box and paper bag by ESG Valley';
-      return `<figure class="hero-visual photo photo--img"><img src="/assets/img/hero-mac-trieu-tra-1800.jpg" srcset="/assets/img/hero-mac-trieu-tra-960.jpg 960w, /assets/img/hero-mac-trieu-tra-1800.jpg 1800w" sizes="(min-width: 981px) 60vw, 100vw" width="1800" height="1156" alt="${esc(alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+      return `<figure class="hero-visual photo photo--img"><img src="/assets/img/hero-mac-trieu-tra-1800.jpg" srcset="/assets/img/hero-mac-trieu-tra-960.jpg 960w, /assets/img/hero-mac-trieu-tra-1800.jpg 1800w" sizes="(min-width: 981px) 60vw, 100vw" width="1800" height="1156" alt="${esc(alt)}" fetchpriority="high" decoding="async"><div class="qr-tag" aria-hidden="true">${qrSvg(9)}<p><b>${esc(tag.a)}</b><b>${esc(tag.b)}</b><span>${esc(tag.c)}</span></p></div><figcaption>${esc(cap)}</figcaption></figure>`;
     }
     case 'barcode': return photo('studio', box(), lang);
     case 'trace': return photo('wood', jar(), lang);
