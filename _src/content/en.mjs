@@ -762,7 +762,7 @@ export default {
     // ================================================================ PROCESS
     process: {
       title: 'How we deploy traceability and electronic labelling | VCyber',
-      description: 'Six steps: diagnosis, barcode and Master Data review, batch and event standards, agreed scope, a single-product pilot, then rollout and operation.',
+      description: 'Six steps: assessment and consultation, barcode and Master Data review, batch and event standards, agreed scope, a single-product pilot, then rollout and operation.',
       sections: [
         { type: 'hero', variant: 'compact',
           eyebrow: 'Implementation process',
@@ -773,7 +773,7 @@ export default {
           stepLabel: 'Step',
           outLabel: 'Deliverable',
           items: [
-            { t: 'Diagnosis', d: 'Establish products, markets, risk level under the official lists, legal and customer requirements, and the data you already hold.', out: 'A list of applicable requirements and prioritised tasks.' },
+            { t: 'Assessment and consultation', d: 'Establish products, markets, risk level under the official lists, legal and customer requirements, and the data you already hold.', out: 'A list of applicable requirements and prioritised tasks.' },
             { t: 'Barcode and Master Data review', d: 'Check GTINs, authorisation to use them, location GLNs, the product catalogue and fields that disagree between printed labels, software and VNPC.', out: 'A reviewed code list and the points to update.' },
             { t: 'Batch and event standards', d: 'Agree batch numbering rules and the Critical Tracking Events (CTEs) and Key Data Elements (KDEs) to capture at each stage.', out: 'Batch rules and a CTE/KDE table aligned with TCVN 12850.' },
             { t: 'Agree the deployment scope', d: 'Traceability, electronic labelling, passports, UID identification or API integration: decide what comes first rather than doing everything at once.', out: 'Deployment scope and the systems to integrate.' },
@@ -782,7 +782,7 @@ export default {
           ],
         },
         { type: 'cta',
-          h2: 'Every project starts with a 60-minute diagnosis',
+          h2: 'Every project starts with a 60-minute assessment and consultation',
           ctas: [
             { label: CTA_BOOK, href: '@contact', kind: 'primary' },
             { label: 'See how costs are set', href: '@pricing', kind: 'ghost' },

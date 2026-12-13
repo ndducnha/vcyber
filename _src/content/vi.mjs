@@ -763,7 +763,7 @@ export default {
     // ================================================================ QUY TRÌNH
     process: {
       title: 'Quy trình triển khai truy xuất và nhãn điện tử | VCyber',
-      description: 'Sáu bước triển khai: chẩn đoán, kiểm tra mã và dữ liệu chủ, chuẩn hóa lô và sự kiện, thống nhất phạm vi, thí điểm trên một sản phẩm, mở rộng vận hành.',
+      description: 'Sáu bước triển khai: khảo sát và tư vấn, kiểm tra mã và dữ liệu chủ, chuẩn hóa lô và sự kiện, thống nhất phạm vi, thí điểm trên một sản phẩm, mở rộng vận hành.',
       sections: [
         { type: 'hero', variant: 'compact',
           eyebrow: 'Quy trình triển khai',
@@ -774,7 +774,7 @@ export default {
           stepLabel: 'Bước',
           outLabel: 'Kết quả bàn giao',
           items: [
-            { t: 'Chẩn đoán', d: 'Xác định sản phẩm, thị trường, mức rủi ro theo danh mục, yêu cầu pháp lý, yêu cầu của khách hàng và dữ liệu đang có.', out: 'Danh sách yêu cầu áp dụng và việc cần làm theo thứ tự ưu tiên.' },
+            { t: 'Khảo sát và tư vấn', d: 'Xác định sản phẩm, thị trường, mức rủi ro theo danh mục, yêu cầu pháp lý, yêu cầu của khách hàng và dữ liệu đang có.', out: 'Danh sách yêu cầu áp dụng và việc cần làm theo thứ tự ưu tiên.' },
             { t: 'Kiểm tra mã số mã vạch và dữ liệu chủ', d: 'Kiểm tra GTIN, quyền sử dụng mã, GLN địa điểm, danh mục sản phẩm và các trường dữ liệu thiếu đồng nhất giữa nhãn in, phần mềm và VNPC.', out: 'Danh mục mã đã kiểm tra và các điểm cần cập nhật.' },
             { t: 'Chuẩn hóa lô và sự kiện', d: 'Thống nhất quy tắc số lô, các sự kiện trọng yếu (CTE) và phần tử dữ liệu chính (KDE) cần ghi ở từng công đoạn.', out: 'Quy tắc lô và bảng CTE, KDE theo TCVN 12850.' },
             { t: 'Thống nhất phạm vi triển khai', d: 'Truy xuất nguồn gốc, nhãn điện tử, hộ chiếu số, định danh UID hay tích hợp API: chọn phần cần làm trước, không triển khai đồng loạt.', out: 'Phạm vi triển khai và danh sách hệ thống cần tích hợp.' },
@@ -783,7 +783,7 @@ export default {
           ],
         },
         { type: 'cta',
-          h2: 'Mỗi dự án bắt đầu bằng buổi chẩn đoán 60 phút',
+          h2: 'Mỗi dự án bắt đầu bằng buổi khảo sát và tư vấn 60 phút',
           ctas: [
             { label: CTA_BOOK, href: '@contact', kind: 'primary' },
             { label: 'Xem cách tính chi phí', href: '@pricing', kind: 'ghost' },
